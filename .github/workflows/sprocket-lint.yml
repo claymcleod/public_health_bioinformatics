@@ -37,11 +37,10 @@ jobs:
 
       - name: Install latest Sprocket
         if: steps.filter.outputs.wdl == 'true'
-        uses: jaxxstorm/action-install-gh-release@v3.0.0
+        uses: stjude-rust-labs/setup-sprocket@v1
         with:
-          repo: stjude-rust-labs/sprocket
-          tag: latest
-          asset-name: sprocket
+          version: latest
+          github-token: ${{ github.token }}
 
       - name: Lint WDL
         if: steps.filter.outputs.wdl == 'true'
